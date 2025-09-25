@@ -113,3 +113,33 @@ The transformed dataset contains:
 This makes the dataset much easier to use for **data analysis**, **visualization**, or **machine learning** models.
 
 
+
+### EDA
+
+1.  head -> tail -> sample
+2.  for numerical cols
+    - 8 number sumary [count, min, max, mean, std, q1, q2, q3]
+    - missing values
+    - outliers
+    - horizontal histograms
+3.  for categorical cols
+    - value counts 
+    - missing values
+4.  numerical - numerical
+    - scatterplot
+    - correlation
+
+5.  categorical - categorical
+    - contigency table 
+6.  numerical - categorical
+    - compare distribution across categories
+7.  missinng value treatment
+8.  feature engineering
+    - ppi
+    - price_bracket
+9.  one hot encoding
+
+
+After copying the output, perform all plot analysis and create the plot using an Excel sheet.
+
+

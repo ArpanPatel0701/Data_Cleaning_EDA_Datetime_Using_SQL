@@ -455,6 +455,14 @@ except Exception as e:
 
 
 
+# Drop Gpu Name column
+try:
+    cursor.execute("ALTER TABLE laptop_dataset DROP COLUMN gpu_name")
+    conn.commit()
+    print("Gpu Name column removed successfully")
+except Exception as e:
+    print("Error No remove Gpu Name column", e)
+
 
 cursor.close()
 conn.close()
