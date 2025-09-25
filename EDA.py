@@ -173,13 +173,13 @@ print(pd.read_sql_query("SELECT Company, MIN(Price), MAX(Price), AVG(Price), STD
 
 # 7.  missinng value treatment
 
-# try:
-#     cursor.execute("UPDATE laptop_dataset SET Price = NULL " \
-#     "WHERE `index` IN (7,869,1148,827,865,821,1056,1043,692,1114)")
-#     conn.commit()
-#     print("10 Price values remove successfully")
-# except Exception as e:
-#     print("Not remove 10 price values: ", e)
+try:
+    cursor.execute("UPDATE laptop_dataset SET Price = NULL " \
+    "WHERE `index` IN (7,869,1148,827,865,821,1056,1043,692,1114)")
+    conn.commit()
+    print("10 Price values remove successfully")
+except Exception as e:
+    print("Not remove 10 price values: ", e)
 
 
 
@@ -188,24 +188,24 @@ print(pd.read_sql_query("SELECT * FROM laptop_dataset WHERE Price IS NULL", conn
 
 # replace missing values with mean of price
 
-# try:
-#     cursor.execute("UPDATE laptop_dataset SET Price = (SELECT AVG(Price) FROM laptop_dataset) WHERE Price IS NULL")
-#     conn.commit()
-#     print("Fill mean value in price col successfully")
-# except Exception as e:
-#     print("Not fill values in price col: ", e)
+try:
+    cursor.execute("UPDATE laptop_dataset SET Price = (SELECT AVG(Price) FROM laptop_dataset) WHERE Price IS NULL")
+    conn.commit()
+    print("Fill mean value in price col successfully")
+except Exception as e:
+    print("Not fill values in price col: ", e)
 
 
 
 # replace missing values with mean price of corresponding company
 
-# try:
-#     cursor.execute("UPDATE laptop_dataset l1 SET Price = "
-#     "(SELECT AVG(Price) FROM laptop_dataset l2 WHERE l2.Company = l1.Company) WHERE Price IS NULL")
-#     conn.commit()
-#     print("Fill mean value in price col successfully")
-# except Exception as e:
-#     print("Not fill values in price col: ", e)
+try:
+    cursor.execute("UPDATE laptop_dataset l1 SET Price = "
+    "(SELECT AVG(Price) FROM laptop_dataset l2 WHERE l2.Company = l1.Company) WHERE Price IS NULL")
+    conn.commit()
+    print("Fill mean value in price col successfully")
+except Exception as e:
+    print("Not fill values in price col: ", e)
 
 
 
